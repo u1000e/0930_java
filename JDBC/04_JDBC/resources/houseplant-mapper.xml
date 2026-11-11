@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+	<!-- 나는 주석 -->
+	<entry key="save">
+		INSERT
+		  INTO
+		       HOUSEPLANT
+		VALUES
+		       (
+		       SEQ_PLANT_NO.NEXTVAL
+		     , ?
+		     , ?
+		       )
+	</entry>
+	
+	<entry key="view">
+		SELECT
+		       PLANT_NO
+		     , PLANT_NAME
+		     , PLANT_TYPE
+		  FROM
+		       HOUSEPLANT
+		 ORDER
+		    BY
+		       PLANT_NO DESC
+	</entry>
+	
+	<entry key="edit">
+		UPDATE
+		       HOUSEPLANT
+		   SET
+		       PLANT_NAME = ?
+		     , PLANT_TYPE = ?
+		 WHERE
+		       PLANT_NO = ?
+	</entry>
+	
+	<entry key="delete">
+		DELETE
+		  FROM
+		       HOUSEPLANT
+		 WHERE
+		       PLANT_NO = ?
+	</entry>
+
+</properties>

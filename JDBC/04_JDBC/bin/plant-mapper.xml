@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="plantMapper">
+<!-- namespace : 각 mapper의 고유한 별칭! 다른 매퍼랑 중복되어선 안됨! -->
+
+	<insert id="save"
+			parameterType="plant">
+		INSERT
+		  INTO	
+		       HOUSEPLANT
+		VALUES
+		       (
+		       SEQ_PLANT_NO.NEXTVAL
+		     , #{plantType}
+		     , #{plantName}
+		       )
+	</insert>
+	<!-- 
+		DML  getPlantType
+		<insert>쿼리문</insert>
+		<update></update>
+		<delete></delete>
+	
+		=> pstmt객체 직접 사용할 때는 SQL문에 ?를 작성했음
+		MyBatis를 사용할 때는 위치홀더 대신 SQL문에 전달된 객체로부터 값을 뽑아서 사용
+		#{ 필드명 } => getter()를 호출해서 값을 담아줌
+		#{ 필드명, 변수명, map의 키값 } || ${ } => 옛날꺼 쓰면안됨
+	 -->
+	 
+	 <sql id="plantColumn">
+		SELECT
+		       PLANT_NO
+		     , PLANT_NAME
+		     , PLANT_TYPE
+		  FROM
+		       HOUSEPLANT
+	 </sql>
+	 
+ 	<select id="oneView"
+			resultType="plant"
+			parameterType="_int">
+		<include refid="plantColumn" />
+		 WHERE
+		       PLANT_NO = #{plantNo}
+	</select>
+	<select id="view"
+			resultType="plant">
+		<include refid="plantColumn" />
+		 ORDER
+		    BY
+		       PLANT_NO
+	</select>
+	<!-- 
+		1) 기본생성자가 존재할 것, 2) 별칭으로 붙이는 필드의 setter메소드가 존재할 것
+		ResultSet의 조회 컬럼명 별칭을 필드명과 동일하게 맞춰준다면 AutoMapping이 구현됨
+	-->
+	
+	<select id="search"
+			resultType="plant"
+			parameterType="string">
+		<include refid="plantColumn" />
+		WHERE
+		      PLANT_TYPE LIKE '%' || #{keyword} || '%'
+		ORDER
+		   BY
+		      PLANT_NO DESC
+	</select>
+	
+	<update id="edit"
+	>
+		UPDATE
+		       HOUSEPLANT
+		   SET
+		       PLANT_NAME = #{plantName}
+		     , PLANT_TYPE = #{plantType}
+		 WHERE
+		       PLANT_NO = #{plantNo}
+	</update>
+	
+	<delete id="delete"
+	>
+		DELETE
+		  FROM
+		       HOUSEPLANT
+		 WHERE
+		       PLANT_NO = #{plantNo}
+	</delete>
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+</mapper>

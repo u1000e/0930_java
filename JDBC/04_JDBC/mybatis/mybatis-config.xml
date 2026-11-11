@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration> 
+
+	<settings>
+		<setting name="logImpl" value="STDOUT_LOGGING" />
+		<setting name="mapUnderscoreToCamelCase" value="true" />
+	</settings>
+
+	<typeAliases>
+		<typeAlias type="com.kh.plant.model.dto.HousePlantDto" alias="plant" />
+	</typeAliases>
+
+
+	<!--  
+		environments : MyBatis에서 연동할 DB의 정보들을 등록하는 영역
+					  -> default속성 값으로 어떤 DB를 기본으로 쓸건지 지정해야함!!
+	 -->
+	<environments default="development">
+		<environment id="development">
+			<!-- 
+				transactionManager : 트랜잭션을 관리 type속성에 값을 JDBC / MANAGED 중 하나를 선택
+				- JDBC : 트랜잭션을 개발자가 직접 관리 하겠다. (수동 commit)
+				- MANAGED : 트랜잭션에 대해서 아무것도 안하겠다. (자동 commit)
+			-->
+			<transactionManager type="MANAGED" />
+			
+			<!-- 
+				dataSource의 type => POOLED / UNPOOLED 중 하나를 선택
+				ConnectionPool : Connection객체들 담아두는 영역, 한 번 생성된 객체를 재사용
+				
+				POOLED => 쓸래요
+				UNPOOLED => 안쓸래요
+				
+				DataSource객체의 필드에 값을 set 하기 위해서는 setter 메소드를 호출해야함!!
+				XML파일에서는 setter를 호출시키기 위해서 property라는 요소를 사용함
+				ds.setUsername("HOSPITAL");
+			-->
+			<dataSource type="POOLED">
+				<property name="driver" value="oracle.jdbc.driver.OracleDriver" />
+				<property name="url" value="jdbc:oracle:thin:@127.0.0.1:1521:XE" />	
+				<property name="username" value="HOSPITAL" />
+				<property name="password" value="oracle" />
+			</dataSource>
+		</environment>
+		
+	</environments>
+	
+	<mappers>
+		<mapper resource="plant-mapper.xml" />
+	</mappers>
+	
+
+</configuration>
