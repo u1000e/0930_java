@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="memberMapper">
+
+	<insert id="insertMember">
+		INSERT
+		  INTO
+		       TB_MEMBER
+		       (
+		       MEMBER_ID
+		     , MEMBER_PWD
+		     , MEMBER_NAME
+		     , EMAIL
+		       )
+		VALUES
+		       (
+		       #{memberId}
+		     , #{memberPwd}
+		     , #{memberName}
+		     , #{email}
+		       )
+	</insert>
+	
+	
+	<select id="login"
+			parameterType="com.kh.member.model.dto.MemberDto"
+			resultType="com.kh.member.model.dto.MemberDto">
+		SELECT
+		       MEMBER_ID
+		     , MEMBER_PWD
+		     , MEMBER_NAME
+		     , EMAIL
+		     , ENROLL_DATE
+		     , STATUS
+		  FROM
+		       TB_MEMBER
+		 WHERE
+		       MEMBER_ID = #{memberId}
+		   AND
+	           MEMBER_PWD = #{memberPwd}
+	       AND
+	           STATUS = 'N'
+	</select>
+	
+	<update id="updateMember">
+		UPDATE
+		       TB_MEMBER
+		   SET
+		       MEMBER_NAME = #{memberName}
+		     , EMAIL = #{email}
+		 WHERE
+		       MEMBER_ID = #{memberId}
+		   AND
+		       STATUS = 'N'
+	</update>
+	
+	<update id="deleteMember">
+		UPDATE
+		       TB_MEMBER
+		   SET
+		       STATUS = 'Y'
+		 WHERE
+		       MEMBER_ID = #{memberId}
+		   AND
+		       MEMBER_PWD = #{memberPwd}
+		   AND
+		       STATUS = 'N'
+	</update>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+</mapper>
