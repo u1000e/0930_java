@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+    <style>
+      div,
+      header,
+      nav,
+      main,
+      footer {
+        border: 1px solid red;
+        box-sizing: border-box;
+      }
+
+      #wrap {
+        width: 1000px;
+        height: 800px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+      }
+      /*세로 : header 2, nav 0.5 main 5.5 footer 2*/
+      header {
+        flex: 2;
+        display: flex;
+      }
+      nav {
+        flex: 0.5;
+      }
+      main {
+        flex: 5.5;
+        display: flex;
+      }
+      footer {
+        flex: 2;
+      }
+      #header-1 {
+        flex: 2;
+      }
+      #header-2 {
+        flex: 6.5;
+      }
+      #header-3 {
+        flex: 1.5;
+      }
+      #content-1 {
+        flex: 1.5;
+      }
+      #content-2 {
+        flex: 6;
+      }
+      #content-3 {
+        flex: 2.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <header>
+        <div id="header-1"></div>
+        <div id="header-2"></div>
+        <div id="header-3"></div>
+      </header>
+      <nav></nav>
+      <main>
+        <div id="content-1"></div>
+        <div id="content-2"></div>
+        <div id="content-3"></div>
+      </main>
+      <footer></footer>
+    </div>
+  </body>
+</html>

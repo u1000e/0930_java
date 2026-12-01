@@ -1,0 +1,45 @@
+footer {
+  background-color: #fafafa;
+  padding: 15px 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+#footer-1 {
+  background-color: #efefef;
+  padding-left: 12px;
+}
+
+#footer-1 > a {
+  color: #1a1a1a;
+  font-weight: 600;
+  text-decoration: none;
+  border-right: 1px solid #1a1a1a;
+  margin-right: 14px;
+  padding-right: 14px;
+  font-size: 13px;
+  line-height: 30px;
+
+  &:hover {
+    color: rgb(212, 12, 12);
+  }
+}
+
+#footer-1 > a:last-child {
+  border-right: none;
+}
+
+#footer-2 p {
+  margin: 0;
+}
+
+#p-1 {
+  font-size: 12px;
+  padding: 7px 0;
+  color: #313131;
+}
+#p-2 {
+  font-size: 11px;
+  color: #a5a5a5;
+  padding: 8px 2px;
+}

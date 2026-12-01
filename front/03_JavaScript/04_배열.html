@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+    <style>
+      body {
+        padding-bottom: 600px;
+      }
+      .area {
+        width: 500px;
+        min-height: 150px;
+        border: 1px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>배열</h1>
+
+    <pre>
+        자바에서 배열이란 => 자료구조
+
+        여러 개의 값을 담는 자료형 => List
+
+        자바 : int[] arr = new int[3];
+        JS   : const arr = [];
+    </pre>
+
+    <div id="area1" class="area"></div>
+    <button onclick="printBird()">손님이오려나?</button>
+
+    <script>
+      function printBird() {
+        const arr = ["홍길동", 15, true, [1, 2]];
+
+        //console.log(arr);
+        //console.log(arr[0]);
+        //console.log(arr[3][1]);
+        const area = document.querySelector("#area1");
+
+        // for loop
+        /*
+        for (let i = 0; i < arr.length; i++) {
+          area.innerHTML += `${arr[i]}<br>`;
+        }
+        for (let i in arr) {
+            area.innerHTML += `${arr[i]}<br>`;
+        }
+        for (let e of arr) {
+            area.innerHTML += `${e}<br>`;
+        }
+        */
+        //const arr2 = arr.map((e) => `${e}<br>`);
+        //console.log(arr2);
+        area.innerHTML = arr.map((e) => `${e}<br>`).join("");
+        /*
+                        arr.map(function(e){
+                            return `${e}<br>`;
+                        });
+                        arr.map((e) => {
+                            return `${e}<br>`;
+                        });
+                        arr.map((e) => 
+                            `${e}<br>`
+                        );
+                        */
+      }
+    </script>
+
+    <pre>
+        자바 람다랑 똑같음
+
+        function() { }          => () => {}
+        function(a) { }         => a  => {}
+        function(a, b){ }       => (a, b) => {}
+        function() {return a;}  => () => a
+
+        const add = function(a, b) {return a + b;};
+        const add = (a, b) => a + b;
+    </pre>
+
+    <button id="btn">잘 보세요</button>
+
+    <script>
+      const btn = document.querySelector("#btn");
+
+      btn.onclick = (a) => {
+        alert("하이~");
+      };
+    </script>
+
+    <hr />
+
+    <h3>배열의 요소 추가 / 제거</h3>
+
+    <button onclick="addEl()">요소 추가</button>
+    <div id="area2" class="area"></div>
+
+    <script>
+      function addEl() {
+        // var
+        const arr1 = []; // 권장
+        // final int[] nums = new int[2];
+        const arr2 = new Array(); // 비권장
+        // console.log(arr1);
+        // console.log(arr2);
+        arr1[0] = "당근";
+        arr1.push("사과");
+        arr1.unshift("바나나");
+        arr1.push("수박");
+        console.log(arr1);
+        const num = parseInt(Math.random() * arr1.length);
+        alert(`오늘의 아침은 ${arr1[num]}입니다.`);
+
+        alert(arr1.pop());
+        alert(arr1.shift());
+
+        const area2 = document.querySelector("#area2");
+        //onsole.log(area2);
+        //area2.innerHTML = 2;
+      }
+    </script>
+
+    <hr />
+
+    <div id="area3" class="area"></div>
+    <button onclick="holiday()">빨간날찾기</button>
+
+    <script>
+      function holiday() {
+        const days = [
+          "어린이날",
+          "부처님오신날",
+          "크리스마스",
+          "현충일",
+          "삼일절",
+          "광복절",
+          "개천절",
+          "한글날",
+          "설날",
+          "추석",
+        ];
+
+        const day = prompt("어떤날을 찾으시나요?");
+        //const abc = days.filter((e) => e == day);
+        //console.log(days.indexOf(day));
+        console.log(days.includes(day));
+      }
+    </script>
+
+    <hr />
+
+    <button onclick="syntax()">F12 콘솔창을 보세요</button>
+
+    <script>
+      function syntax() {
+        console.log("a" == "a"); // t
+        console.log(1 == "1"); // t
+        console.log([] == 0); // t
+
+        console.log("1" === 1); // 값 + 타입이랑 둘 다 비교
+
+        const fruits = ["Apple", "Banana", "Cherry"];
+        /*
+        const e1 = fruits[0];
+        const e2 = fruits[1];
+        const e3 = fruits[2];
+        */
+        const [e1, e2, e3] = fruits;
+        console.log(e1, e2, e3);
+        console.log(e1);
+        console.log(e2);
+        console.log(e3);
+
+        const fruit = ["Durian", "Epple"];
+        const arr = [...fruits, ...fruit];
+        console.log(arr);
+
+        console.log("------------------------------------------");
+        const nums = [1, 2, 3, 4, 5];
+        const nums2 = nums.map(function (e) {
+          return e + 1;
+        });
+        console.log(nums2);
+        const nums3 = nums.map((e) => {
+          return e + 1;
+        });
+        console.log(nums3);
+        const nums4 = nums.map((e) => e + 1);
+        console.log(nums4);
+
+        const filters = nums.filter((e) => e % 2 != 0).map((e) => e + 1);
+        console.log(filters);
+      }
+    </script>
+
+    <h3>정렬</h3>
+
+    <button onclick="sort()">정렬</button>
+
+    <script>
+      function sort() {
+        const arr = ["Banana", "용과", "Lemon", "Apple", "수박", "망고"];
+
+        console.log(arr);
+        const ac = arr.toSorted();
+        console.log(ac);
+        arr.sort();
+        console.log(arr);
+        arr.reverse();
+        console.log(arr);
+      }
+    </script>
+
+    <div id="area5" class="area"></div>
+    <button onclick="join()">버튼</button>
+
+    <style>
+      .name {
+        color: lightcoral;
+      }
+    </style>
+    <script>
+      function join() {
+        const area = document.querySelector("#area5");
+        const arr = ["홍길동", "고길동", "짱구", "도라에몽", "보노보노"];
+        //area.innerHTML = arr;
+        /*
+        const e1 = `<div class="name">이름 : ${arr[0]}</div>`;
+        const e2 = `<div class="name">이름 : ${arr[1]}</div>`;
+        const e6 = e1 + e2 + e3 + e4 + e5;
+        console.log(e6);
+        area.innerHTML = e6;
+        */
+        //area.innerHTML += e2;
+        area.innerHTML = arr
+          .map((n) => `<div class="name">이름 : ${n}</div>`)
+          .join("");
+      }
+    </script>
+  </body>
+</html>

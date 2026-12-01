@@ -1,0 +1,74 @@
+/* 하이 주석 ~ */
+body {
+  padding-bottom: 600px;
+  color: whitesmoke;
+  background-color: black;
+}
+/* div의 자식(바로 아래) ul */
+div > ul {
+  color: rgb(243, 154, 38);
+}
+
+/* div > p > ul*/
+div ul {
+  color: red;
+}
+
+#test2 + div {
+  background-color: pink;
+}
+
+#test2 ~ ul {
+  color: brown;
+}
+
+#test3 > li:first-child {
+  color: blue;
+}
+
+#test3 > li:last-child {
+  color: aqua;
+}
+
+div[name="n"] {
+  color: yellowgreen;
+}
+
+.area {
+  width: 200px;
+  height: 200px;
+  border: 1px solid white;
+}
+
+#active:active {
+  background-color: red;
+  cursor: pointer;
+}
+
+#hover {
+  background-color: green;
+
+  &:hover {
+    background-color: orangered;
+    cursor: pointer;
+  }
+
+  &::before {
+    content: "※";
+  }
+}
+/*
+#hover:hover {
+  background-color: orangered;
+  cursor: pointer;
+}
+  */
+
+input[type="checkbox"]:checked {
+  width: 20px;
+  height: 20px;
+}
+
+input[type="checkbox"]:checked + label {
+  font-size: 20px;
+}

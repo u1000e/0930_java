@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script
+      type="text/javascript"
+      src="//dapi.kakao.com/v2/maps/sdk.js?appkey=2a24b18af2f83cee384b893622c9df45"
+    ></script>
+    <title>가맹점 얼마??</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+      body {
+        padding-bottom: 600px;
+      }
+    </style>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-light">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Navbar</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link disabled">Disabled</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!--
+        기준년도, 브랜드명, 업종중분류명, 합계금액
+    -->
+    <h2>브랜드별 창업 금액 현황</h2>
+
+    기준년도를 입력하세요 : <input type="text" id="year" />
+    <hr />
+    <div id="brand-result">
+      <table
+        class="table table-info table-hover table-borderless table-striped"
+      >
+        <thead>
+          <tr>
+            <th>기준년도</th>
+            <th>브랜드명</th>
+            <th>업종명</th>
+            <th>금액</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <hr />
+    <div class="d-grid gap-2">
+      <button onclick="next()" class="btn btn-outline-secondary btn-lg">
+        다음
+      </button>
+    </div>
+
+    <script>
+      let page = 1;
+      function next() {
+        brand(page);
+        page++;
+      }
+      function brand(num) {
+        let year = document.querySelector("#year").value;
+        // $("#year").val()
+        if (year === "" || year < 2017 || 2025 < year) {
+          year = 2025;
+        }
+        $.ajax({
+          url: `https://apis.data.go.kr/1130000/FftcBrandFntnStatsService/getBrandFntnStats?serviceKey=uo3R%2Fu2NMjMnbqvHCys6TD6gatTNgcS7ydTHET4vVi7Uk7YlRkiEiYpGjDzoutC7gWXHy6wuX72EtOakSZeBBA%3D%3D&pageNo=${num}&numOfRows=20&resultType=json&yr=${year}`,
+          dataType: "json",
+          success: (result) => {
+            //console.log(result);
+            const items = result.items;
+            //console.log(items);
+            const el = items
+              .map(
+                (e) => `<tr>
+                                        <td>${e.yr}</td>
+                                        <td>${e.brandNm}</td>
+                                        <td>${e.indutyMlsfcNm}</td>
+                                        <td>${e.smtnAmt}</td>
+                                       </tr>`,
+              )
+              .join("");
+            document.querySelector("tbody").innerHTML = el;
+          },
+        });
+      }
+    </script>
+
+    <hr />
+
+    <!-- Button trigger modal -->
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-bs-toggle="modal"
+      data-bs-target="#abc"
+    >
+      모달 버튼
+    </button>
+
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="abc"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">로그인</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label"
+                  >아이디</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="exampleInputEmail1"
+                  aria-describedby="emailHelp"
+                />
+                <div id="emailHelp" class="form-text">
+                  니가 가입할 때 쓴 아이디를 입력하세요.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="exampleInputPassword1" class="form-label"
+                  >Password</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="exampleInputPassword1"
+                />
+              </div>
+              <div class="mb-3 form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="exampleCheck1"
+                />
+                <label class="form-check-label" for="exampleCheck1"
+                  >날 기억해줘</label
+                >
+              </div>
+              <button type="submit" class="btn btn-primary">로그인하기</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <h1 style="margin-top: 1000px">무창포 박물관</h1>
+
+    <div style="padding: 100px" id="museum"></div>
+    <hr />
+    <button onclick="letsGo()">무창포 레쓰고</button>
+
+    <script>
+      let pageNo = 1;
+      function letsGo() {
+        $.ajax({
+          url: `https://apis.data.go.kr/4510000/GetMuchangpoBeachPhotoService/getMuchangpoBeachInfo?serviceKey=uo3R%2Fu2NMjMnbqvHCys6TD6gatTNgcS7ydTHET4vVi7Uk7YlRkiEiYpGjDzoutC7gWXHy6wuX72EtOakSZeBBA%3D%3D&pageIndex=1&firstIndex=${pageNo++}&dataType=json`,
+          dataType: "json",
+          success: (result) => {
+            //console.log(result);
+            const item = result.response.body.items.item[0];
+            // console.log(item);
+
+            const imgs = item.IMG_LIST.map(
+              (i) => `<img src="${i.imgUrl}"
+                                           style="height:100%; width:800px; object-fit:cover"/>`,
+            ).join("");
+
+            const el = `<div style="margin-bottom: 10px; padding: 8px;">
+                            <h4>${item.TTL}</h4>
+                            <p>등록일 : ${item.REG_YMD}</p>
+                            <div style="display:flex; gap:6px; height: 450px; overflow-x:auto;">
+                                ${imgs}
+                            </div>
+                        </div>`;
+
+            document.querySelector("#museum").innerHTML = el;
+          },
+        });
+      }
+    </script>
+
+    <hr />
+
+    <h2>지도를 띄운다 오늘의 목표</h2>
+    <script
+      type="text/javascript"
+      src="//dapi.kakao.com/v2/maps/sdk.js?appkey=2a24b18af2f83cee384b893622c9df45"
+    ></script>
+    <div id="map" style="width: 100%; height: 350px"></div>
+    <script>
+      var mapContainer = document.getElementById("map"), // 지도를 표시할 div
+        mapOption = {
+          center: new kakao.maps.LatLng(37.54699, 127.09598), // 지도의 중심좌표
+          level: 4, // 지도의 확대 레벨
+        };
+
+      var map = new kakao.maps.Map(mapContainer, mapOption); // 지도를 생성합니다
+
+      var imageSrc =
+          "https://i.namu.wiki/i/kuBhtXlZlEKhOp5qwe93F0epJGeUQs-41WmiW4w2DyRB4tqCIfMlJBQwugG1UpCZHvGvIZ1dc3tTsOXCRP-zuw.gif", // 마커이미지의 주소입니다
+        imageSize = new kakao.maps.Size(64, 69), // 마커이미지의 크기입니다
+        imageOption = { offset: new kakao.maps.Point(27, 69) }; // 마커이미지의 옵션입니다. 마커의 좌표와 일치시킬 이미지 안에서의 좌표를 설정합니다.
+
+      // 마커의 이미지정보를 가지고 있는 마커이미지를 생성합니다
+      var markerImage = new kakao.maps.MarkerImage(
+          imageSrc,
+          imageSize,
+          imageOption,
+        ),
+        markerPosition = new kakao.maps.LatLng(37.54699, 127.09598); // 마커가 표시될 위치입니다
+
+      // 마커를 생성합니다
+      var marker = new kakao.maps.Marker({
+        position: markerPosition,
+        image: markerImage, // 마커이미지 설정
+      });
+
+      // 마커가 지도 위에 표시되도록 설정합니다
+      marker.setMap(map);
+    </script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

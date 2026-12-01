@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>제이쿼리</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <h1>jQuery란?</h1>
+
+    <pre>
+        브라우저의 조작
+        자바스크립트만으로는(옛날얘기) 브라우저마다 각기 다른 코드를 작성해서
+        조작해야하는 어려움이 있엇다(옛날얘기)
+        창시자 "존 레식"은 이런 문제를 해결하기 위해 JavaScript라는 언어를 이용해서
+        함수 모음집을 만들어서 배포했다.
+        이것이 바로 jQuery라는 라이브러리인것이다!!!!!!
+
+        사람들이 다들 많이 사용하는 JavaScript함수 모음집 == jQuery
+
+        Q) 왜이렇게 열광했나요?
+        A) DOM과 관련된 스크립트 코드를 아주 쉽게 구현할 수 있었음
+        AJAX, 이벤트 처리를 아주 쉽게 구현할 수 있었음
+        jQuery와 관련된 확장 플러그인, OpenAPI등이 많이 지원됐었음
+
+        단점 => 바닐라 자바스크립트 대비 속도가 너무 느림, 신규 개발엔 사용안됨
+    </pre>
+
+    <a href="http://jquery.com" target="_blank">제이쿼리</a>
+
+    <hr />
+
+    <ul>
+      <li>1</li>
+      <li>2</li>
+      <li>3</li>
+      <li>4</li>
+      <li>5</li>
+    </ul>
+
+    <script>
+      $(function () {
+        /*
+        const li = document.querySelectorAll("ul > li");
+        // console.log(li);
+        li[0].style.backgroundColor = "yellow";
+        li[1].style.backgroundColor = "yellow";
+        li[2].style.backgroundColor = "yellow";
+        li[3].style.backgroundColor = "yellow";
+        li[4].style.backgroundColor = "yellow";
+        for (let i = 0; i < li.length; i++) {
+            li[i].style.backgroundColor = "yellow";
+        }
+        for (let el of li) {
+            el.style.backgroundColor = "yellow";
+        }
+        */
+
+        $("ul > li")
+          .css("background", "yellow")
+          .css("color", "red")
+          .css("font-size", "18px")
+          .html("바꾸고싶은데??")
+          .click(() => {
+            alert("떠랏!");
+          });
+      });
+    </script>
+
+    <ol>
+      <li>1</li>
+      <li>2</li>
+      <li>3</li>
+      <li>4</li>
+      <li>5</li>
+    </ol>
+
+    <h3>jQuery사용해보기</h3>
+
+    <pre>
+        우리는 jQuery를 사용해서 DOM요소 객체를 다룰 예정 
+        jQuery코드가 문서상 모든 요소들이 전부 다 로드된 후에 실행할 수 있게끔 작업 
+        window.onload
+        => 
+        페이지가 전부 다 로딩되고나서 자동으로 "딱 한 번" 수행
+        window.onload = () => {
+            console.log(123);
+        }
+
+        window.onload = () => {
+            alert('sdf');
+        }
+    </pre>
+
+    <hr />
+
+    <pre>
+        - jQuery에서는 해당 내용을 세가지 구문으로 제공해서 해결
+
+        1)
+        jQuery(document).ready(function(){
+            실행하고 싶은 내용;
+        });
+
+        2)
+        $: jQuery키워드를 나타냄
+        $(document).ready(function(){
+            실행하고 싶은 내용;
+        });
+
+        3)
+        $(function(){
+            실행하고 싶은 내용;
+        });
+    </pre>
+
+    <script>
+      $(function () {
+        console.log("안녕하세요~");
+      });
+      $(function () {
+        console.log("반가워요~");
+      });
+
+      $(function () {
+        const li = document.querySelectorAll("li");
+        for (let e of li) {
+          e.style.color = "green";
+          //e.innerHTML = '뭘로바'
+        }
+
+        // ------------------------------------------
+        // 접근 선택
+        // $('선택자')
+        //console.log($("li"));
+        // 아 스타일먹이고싶은데? .css()
+        $("h3, pre, li")
+          .css("color", "red")
+          .html("이렇게써라")
+          .click(function () {
+            console.log("클릭하셨세요");
+          });
+        // 아 innerHTML 바꾸고싶은데? .html()
+        // $("li").html("바꾸고싶은값");
+        // 아 innerText 바꾸고싶은데? .text()
+        // 아 프로퍼티 바꾸고싶은데 .prop()
+        // 아 클릭이벤트 달고싶은데 .click()
+        // 아 input요소 value속성값 필요한데 .val()
+      });
+    </script>
+
+    <hr />
+
+    <h4>* 글자수세기</h4>
+
+    <div style="border: 1px solid rgba(0, 0, 0, 0.2); padding: 20px">
+      <br />
+      200자 이내로 입력하세요. <br />
+      <hr />
+      <textarea
+        id="content"
+        cols="40"
+        rows="10"
+        style="resize: none"
+        maxlength="200"
+      ></textarea>
+      <hr />
+      <br />
+      <span id="count">0</span>/200
+      <br />
+      <button id="ani">버튼</button>
+    </div>
+    <script>
+      $(function () {
+        $("#ani").click(function () {
+          $("#content").fadeToggle(1000);
+        });
+
+        $("#content").keyup((e) => {
+          // console.log(e.target.value.length);
+          $("#count").text(e.target.value.length);
+        });
+      });
+    </script>
+  </body>
+</html>

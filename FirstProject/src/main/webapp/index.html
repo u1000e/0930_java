@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>나의 첫 웹 프로젝트</title>
+</head>
+<body>
+	<h1>웹 개발</h1>
+	
+	<pre>
+		- WebServer(Nginx, Apache) : 이미 만들어진 파일(HTML, CSS, JS, 이미지)을 그대로 응답 
+		- WebApplicationServer(Tomcat, jetty, jeus, lena...) : 요청이 올 때마다 (자바)코드를 실행해서
+															   결과를 만들어서 응답 
+															   
+		톰캣은 WebServer랑 WAS역할을 동시에 수행할 수 있음
+		- HTTP요청을 받는 부분(Coyote)이 웹 서버 역할을 수행
+		- Servlet을 실행하는 부분(Catalina)이 Servlet Container역할을 수행
+		
+		
+		-----------------------------------------------------------------------------------
+		요청이 올 떄마다 프로그램을 매 번 띄우지 말고 어차피 JVM은 계속 떠있으니까 Java객체가 요청을 처리하게 만들자!
+		
+		=> Servlet 등장
+		자바를 이용해서 웹을 만들기 위해 사용하는 기술 => 사용자의 요청을 처리하고 그에 해당하는 응답페이지를 만들어서
+											   다시 사용자에게 전송해주는 역할
+											=> Java로 동적인 페이지를 구현할 수 있게 해주는 서버 측 프로그램(명셰)
+	</pre>
+	
+	
+	<pre>
+		URL : Uniform Resource Locator
+		
+		인터넷 또는 컴퓨터 네트워크에서 특정 자원의 위치를 나타내는 고유한 주소
+	</pre>
+	
+	<img src="http://127.0.0.1:8000/first/resources/images/images.jfif" />
+	
+	
+	<img src="resources/images/images.jfif" />
+	
+	<!-- a태그 / java script코드 -->
+	
+	<button id="btn">첫 요청 페이지로 이동</button>
+	
+	<script>
+		document.querySelector("#btn").onclick = () => {
+			location.href = "http://127.0.0.1:8000/first/views/first_request.html";
+		}
+	</script>
+	
+	<!-- 
+		버튼을 하나 만들어서
+		버튼을 클릭하면 el.jsp가 응답화면을 만들어서 응답하도록 구현
+	-->
+	<button id="el-btn">알쏭달쏭</button>
+	
+	<script>
+		document.querySelector("#el-btn").onclick = () => {
+			location.href = "http://127.0.0.1:8000/first/kimchi.do";
+		}
+	</script>
+	
+	<hr>
+	
+	<a href="http://127.0.0.1:8000/first/jstl.do">JSTL</a>
+	
+	
+	${student} <br/>
+	${list}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+</body>
+</html>

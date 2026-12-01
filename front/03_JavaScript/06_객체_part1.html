@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>객체</title>
+    <style>
+      body {
+        padding-bottom: 600px;
+        background: black;
+        color: white;
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .area {
+        background: white;
+        color: black;
+        border: 1px solid #eee;
+        min-height: 200px;
+      }
+
+      /* 웹툰 */
+
+      div {
+        box-sizing: border-box;
+      }
+      #wrap {
+        width: 1200px;
+        min-height: 400px;
+        margin: auto;
+        box-shadow: 1px 2px 12px lightgrey;
+      }
+      .card {
+        width: 230px;
+        height: 360px;
+        padding: 7px 7px 10px;
+        display: inline-block;
+
+        &:hover {
+          box-shadow: 1px 2px 6px lightgrey;
+        }
+      }
+      .card img {
+        width: 100%;
+        height: 300px;
+      }
+      .card h4 {
+        font-weight: 600;
+        font-size: 17px;
+        margin: 4px 0;
+      }
+      .card p {
+        font-size: 14px;
+        font-weight: 500;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>객체</h1>
+
+    <p>
+      속성(property) : 값(value) 쌍을 모아둔 자료구조 <br />
+      자바로 따지면 => Map / DTO / VO <br /><br />
+
+      - 중괄호 { }로 선언 <br />
+      - 안에 속성명 : 값을 쉼표로 나열 <br />
+      - 값은 모든 자료형 가능(문자, 숫자, 배열, 객체, 함수)
+    </p>
+
+    <h4>웹툰의 정보</h4>
+    <div id="area" class="area"></div>
+    <button onclick="createObj()">객체만들기</button>
+
+    <script>
+      function createObj() {
+        /*
+                WEBTOON TABLE
+                WEBTOON_NO | WEBTOON_NAME | WEBTOON_AUTHOR | THUMBNAIL | COOKIE
+                ---------------------------------------------------------------
+                   6       |  샤MONEY즘   |      나락       | https:~~  |   3
+                ---------------------------------------------------------------
+                   1       |   캐슬2      |      정연       | https:~~  |   3
+                ---------------------------------------------------------------
+                SELECT WEBTOON_NO, WEBTOON_NAME, WEBTOON_AUTHOR, THUMBNAIL, COOKIE
+                  FROM WEBTOON
+                 WHERE
+                       DAY_OF_THE_WEEK = '수'
+                   AND
+                       삭제여부 = 'N'
+                 ORDER
+                    BY
+                       조회수 DESC;
+                자바 객체에 매핑
+                public class WebtoonDto{
+                    private Long webtoonNo;
+                    private String webtoonName;
+                    private String webtoonAuthor;
+                    private String tumbnail;
+                    private String cookie;
+                }
+                new WebtoonDto(); setWebtoonNo(1);...
+        */
+        /*
+        const shamoneysm = [
+          6,
+          "샤Money즘",
+          "나락",
+          "https://image-comic.pstatic.net/webtoon/855298/thumbnail/titledescimage/frontImage_5e1b1139-e34c-4a86-b964-385854c911ce.png",
+          3,
+        ];
+        const area = document.querySelector("#area");
+        area.innerHTML = `웹툰제목 : ${shamoneysm[1]}<br>
+                          작가 : ${shamoneysm[2]}<br>
+                          <img src="${shamoneysm[3]}" />
+                          <hr>
+                          쿠키개수 : ${shamoneysm[4]}`;
+        */
+        const webtoon = {
+          webtoonNo: 6,
+          webtoonName: "북부대공데릴사위",
+          webtoonAuthor: "하이준",
+          thumbnail:
+            "https://image-comic.pstatic.net/webtoon/855360/thumbnail/titledescimage/frontImage_59695eca-03c6-45a1-9ba0-d1541af3c05e.png",
+          cookie: 3,
+        };
+
+        //console.log(webtoon);
+        const area = document.querySelector("#area");
+        area.innerHTML = `웹툰 이름 : ${webtoon.webtoonName} <br>
+                          작가 : ${webtoon.webtoonAuthor} <br>
+                          이미지 URL : ${webtoon["thumbnail"]} <br>
+                          쿠키 : ${webtoon["cookie"]}`;
+      }
+    </script>
+
+    <hr />
+
+    <div id="wrap"></div>
+    <button onclick="selectWebtoon()">웹툰뭐있징 ㅎㅎ</button>
+
+    <script>
+      // 버튼을 클릭하면 서버로 요청이 간다고 가정
+      function selectWebtoon() {
+        /*
+        const webtoons = [
+          {
+            img: "https://image-comic.pstatic.net/webtoon/852615/thumbnail/titledescimage/frontImage_176b90ab-9544-4973-a0ba-1a4e570f7f7b.png",
+            title: "첫사랑트랩",
+            author: "해서",
+          },
+          {
+            img: "https://image-comic.pstatic.net/webtoon/856212/thumbnail/titledescimage/frontImage_66df1167-c7d0-4a12-a0c8-e36f3cd699f5.png",
+            title: "시골다방에 요괴들이 와요",
+            author: "맹 / 수건 / 김망초",
+          },
+          {
+            img: "https://image-comic.pstatic.net/webtoon/856241/thumbnail/titledescimage/frontImage_f387e6c3-b79f-4765-a69e-cffb23061689.png",
+            title: "이 남자는 수리가 필요합니다",
+            author: "장채산 / 윤유은",
+          },
+          {
+            img: "https://image-comic.pstatic.net/webtoon/856468/thumbnail/titledescimage/frontImage_1b313829-4d88-462c-ad40-2f97b05c23a0.png",
+            title: "이토준지 걸작집",
+            author: "이토준지",
+          },
+          {
+            img: "https://image-comic.pstatic.net/webtoon/850960/thumbnail/titledescimage/frontImage_b9872724-c42c-4d08-9a7f-083ebd061f1e.png",
+            title: "결혼파행",
+            author: "한지",
+          },
+        ];
+        */
+        // 나중엔 이 배열이 서버에서 날아옴(응답 AJAX). 지금은 직접 만듦
+        // console.log(webtoons);
+        /*
+        let el = "";
+        for (let w of webtoons) {
+          el += `<div class="card">
+                    <img src="${w.img}" />
+                    <h4>${w.title}</h4>
+                    <p>${w.author}</p>
+                   </div>`;
+        }
+        console.log(el);
+        */
+        let webtoons = [];
+        fetch("http://127.0.0.1:9999/webtoon")
+          .then((res) => {
+            return res.json();
+          })
+          .then((e) => {
+            console.log(e);
+            webtoons = [...e];
+            console.log(webtoons);
+            const el = webtoons
+              .map(
+                (w) => `<div class="card">
+                                        <img src="${w.img}" alt="웹툰 썸네일" />
+                                        <h4>${w.name}</h4>
+                                        <p>${w.author}</p>
+                                      </div>`,
+              )
+              .join("");
+
+            document.querySelector("#wrap").innerHTML = el;
+          });
+      }
+    </script>
+
+    <hr />
+
+    <h3>???어라???</h3>
+
+    <button onclick="second()">대괄호</button>
+
+    <script>
+      function second() {
+        const webtoon = {
+          "webtoon name": "캐슬",
+        };
+        console.log(webtoon["webtoon name"]);
+      }
+    </script>
+
+    <hr />
+
+    <button onclick="loop()">버튼</button>
+
+    <script>
+      function loop() {
+        const human = {
+          name: "홍길동",
+          age: 15,
+          address: "한양",
+        };
+
+        for (let k in human) {
+          console.log(k + ":" + human[k]);
+        }
+      }
+    </script>
+
+    <hr />
+
+    <button onclick="method()">메소드 버튼</button>
+    <div id="area2" class="area"></div>
+
+    <script>
+      function method() {
+        const name = "이승철";
+
+        const arma = {
+          name: "야르",
+          kind: "야르마딜로",
+          circle: function () {
+            alert(`${this.name}가 둥글게둥글게 몸을 맙미당~~`);
+          },
+          toString: function () {
+            return `이름 : ${this.name} <br>
+                    종 : ${this.kind} <br>`;
+          },
+        };
+        arma.circle();
+        const area2 = document.querySelector("#area2");
+        area2.innerHTML = arma;
+        console.log(arma);
+
+        console.log("name" in arma);
+        console.log("age" in arma);
+      }
+    </script>
+
+    <hr />
+
+    <button onclick="addProperty()">속성 추가</button>
+
+    <script>
+      function addProperty() {
+        const arma = {};
+
+        arma.name = "야르";
+        arma.age = 15;
+        arma.age = 20;
+        delete arma.age;
+        console.log(arma);
+      }
+      //
+      function fc() {}
+      //
+      function a() {}
+    </script>
+  </body>
+</html>

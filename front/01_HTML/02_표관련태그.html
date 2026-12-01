@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>표관련태그</title>
+    <style>
+      body {
+        padding-bottom: 600px;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid red;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+        표(table) : 많은 데이터를 정리해서 보여주고 싶을 때 사용
+        행(row) + 셀(cell)로 구성됨
+
+        table : 표 하나
+        tr    : 한 행(table row)
+        th    : 제목 셀(table header)
+        td    : 일반 셀(table data)
+
+        + thead, tbody, tfoot : 행들을 머리/몸통/바닥으로 묶어주는 태그(의미용)
+
+        colspan : 가로로 셀 합치기
+        rowspan : 세로로 셀 합치기
+    -->
+
+    <table>
+      <thead>
+        <tr>
+          <th colspan="2">제목</th>
+          <th>작성자</th>
+          <th>작성일</th>
+          <th>조회수</th>
+          <th>좋아요</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>388210</td>
+          <td>
+            에버랜드 2027학년도 수험생 프로모션! (종일권 2만원+동반인 3만원)
+          </td>
+          <td>에버랜드 호랑해</td>
+          <td>2026.10.02</td>
+          <td>500</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td>200</td>
+          <td>에버랜드조아요~~</td>
+          <td>에버랜드 왕</td>
+          <td>2026.09.28</td>
+          <td>120</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td>128</td>
+          <td>에버랜드 어케감??</td>
+          <td>가고싶음</td>
+          <td>2026.08.27</td>
+          <td>65</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

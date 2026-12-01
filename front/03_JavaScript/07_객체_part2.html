@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        padding-bottom: 600px;
+      }
+      .area {
+        background: lemonchiffon;
+        border: 1px solid #eee;
+        min-height: 150px;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>생성자</h3>
+
+    <button onclick="con()">생성해야지</button>
+
+    <script>
+      function con() {
+        // 생성자 함수
+        function Webtoon(title, author, img) {
+          /*
+          this = {
+            title  : "캐슬",
+            author : "정연",
+            img : "이미지경로"
+          };
+          */
+
+          this.title = title;
+          this.author = author;
+          this.img = img;
+
+          // return this;
+        }
+
+        /*
+        function Array(){
+            this = [];
+            return this;
+        }
+        */
+
+        const web1 = new Webtoon("캐슬", "정연", "이미지경로");
+        const web2 = new Webtoon("캐슬2", "정연", "이미지경로2");
+        console.log(web1);
+        console.log(web2);
+      }
+    </script>
+
+    <hr />
+
+    <h3>Date객체</h3>
+
+    <button onclick="dateFn()">날짜날짜 사용</button>
+    <div id="area1" class="area"></div>
+    <script>
+      function dateFn() {
+        const area = document.querySelector("#area1");
+        const date1 = new Date();
+        area.innerHTML = `현재 : ${date1} <br>`;
+
+        const date2 = new Date(2027, 4 - 1, 16);
+        area.innerHTML += `종강일 : ${date2} <br>`;
+
+        const date3 = new Date(2027, 4 - 1, 16, 11, 50, 0);
+        area.innerHTML += `종강일 : ${date3} <br>`;
+
+        // 종강일까지 D-day
+        area.innerHTML += `얼마나 남았나 : ${date2 - date1} <br>`;
+
+        // ms -> d
+        // 1s -> 1000ms
+        // 1m -> 60 x 1s -> 60 x 1000ms
+        // 1h -> 60 x 1m -> 60 x 60 x 1s -> 60 x 60 x 1000ms
+        // 24h -> 24 x 1h -> 24 x 60 x 1m -> 24 x 60 x 60 x 1s
+        //     -> 24 x 60 x 60 x 1000ms
+        const dDay = (date2 - date1) / (24 * 60 * 60 * 1000);
+        alert(`종강까지 ${Math.ceil(dDay)}일 남았습니다.`);
+
+        area.innerHTML = `
+                            ${date1.getFullYear()}년 <br>
+                            ${date1.getMonth() + 1}월 <br>
+                            ${date1.getDate()}일 <br>
+                            ${date1.getDay()}요일 <br>
+                            ${date1.getHours()}시 <br>
+                            ${date1.getMinutes()}분 <br>
+                            ${date1.getSeconds()}초 <br>
+                         `;
+      }
+    </script>
+
+    <hr />
+
+    <h4>브라우저에서 자체적으로 제공하는 객체 => BOM, DOM</h4>
+
+    <p>
+      Node.js : 자바스크립트 실행환경 <br />
+      -------------------------------------------------- <br />
+      - BOM(Browser Object Model) : 브라우저 => window, location, screen,
+      navigator <br />
+      - DOM(Document Object Model) : HTML문서 => document <br />
+      JS언어 자체엔 없고 브라우저가 끼워팔기 해주는 애들
+    </p>
+
+    <hr />
+
+    <h2>window객체의 메소드</h2>
+
+    <button onclick="openFn()">옛날</button>
+    <button onclick="timeout()">얍!</button>
+
+    <script>
+      function openFn() {
+        window.open("http://www.naver.com", "이름", "width=400, height=500");
+      }
+      function timeout() {
+        const newWin = open();
+        newWin.alert("안전한 놀이터 지금 가입하면 만원 지급");
+        //const num = newWin.prompt("내놔");
+        //if (num == "1") {
+        //  newWin.close();
+        //}
+        newWin.document.write(
+          "지금부터 비밀번호를 알려주겠다. 비밀번호는 34893248239482349324328948234",
+        );
+
+        setTimeout(() => {
+          newWin.close();
+        }, 3000);
+      }
+    </script>
+
+    <h3>setInterval</h3>
+
+    <button onclick="timer()">시계만들기</button>
+    <div id="area2" class="area"></div>
+
+    <script>
+      function timer() {
+        const area = document.querySelector("#area2");
+
+        setInterval(() => {
+          const date = new Date();
+          const hour = date.getHours();
+          const min = date.getMinutes();
+          const sec = date.getSeconds();
+
+          area.innerHTML = `${hour} : ${min} : ${sec < 10 ? "0" + sec : sec}`;
+        }, 1000);
+      }
+      // 멈추려면 => const 변수명 = setInterval(...); clearInterval(변수명);
+    </script>
+
+    <hr />
+
+    <h3>screen / navigator</h3>
+
+    <button onclick="console.log(screen)">들 중요(모니터)</button>
+    <button onclick="console.log(navigator)">한 이총사(브라우저)</button>
+
+    <hr />
+
+    <h3>location</h3>
+
+    <button onclick="console.log(location)">자주 사용함</button>
+    <a href="http://www.naver.com">눌러봐~</a>
+    <button onclick="loc()">네이버로 이동</button>
+    <button onclick="location.reload()">새로고침</button>
+    <button onclick="location.href = location.href">1</button>
+
+    <script>
+      function loc() {
+        location.href = "http://www.naver.com";
+      }
+    </script>
+
+    <hr />
+
+    <h2>DOM => 직접 요소 만들어보기</h2>
+
+    <p>
+      - 요소 노드(Element Node) : 태그 <br />
+      - 텍스트 노드(Text Node) : 태그 안의 글자 <br />
+      빈 태그(input, img, br)는 텍스트 노드 없음
+    </p>
+
+    <div id="area3" class="area"></div>
+    <button onclick="addEl()">방심을 유도</button>
+
+    <script>
+      function addEl() {
+        const userId = "홍길동"; // 서버에서 받아온 값이라고 침
+
+        // 방법 1
+        // document.querySelector("#area3").innerHTML = `<h4>${userId}</h4>`;
+        // document가 제공하는 메소드로 "요소 객체" 만들기
+
+        // 방법 2
+        const h4 = document.createElement("h4");
+        //console.log(h4); // <h4></h4>
+        const text = document.createTextNode(userId);
+        //console.log(text); // "홍길동"
+        h4.appendChild(text);
+        //document.querySelector("#area3").innerHTML = h4;
+        document.querySelector("#area3").appendChild(h4);
+        /*
+          방법 1의 경우 innerHTML 안의 내용을 통째로 다시그림
+          요소 1000개면 1000개를 싹다 다시 그림
+              성능차이
+          방법 2는 그냥 하나만 추가
+        */
+      }
+    </script>
+  </body>
+</html>

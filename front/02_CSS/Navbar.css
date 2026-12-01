@@ -1,0 +1,48 @@
+#navbar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  height: 100%;
+  display: flex;
+}
+
+#navbar > li {
+  flex: 1;
+  height: 100%;
+  text-align: center;
+  position: relative;
+}
+
+#navbar > li > a {
+  display: block;
+  height: 100%;
+  line-height: 40px;
+  text-decoration: none;
+  color: #1a1a1a;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+#navbar > li > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  display: none;
+  position: absolute;
+}
+
+#navbar > li:hover > ul {
+  display: block;
+}
+
+#navbar > li > ul a {
+  display: block;
+  text-decoration: none;
+  color: #1a1a1a;
+  line-height: 35px;
+
+  &:hover {
+    background: #eee;
+  }
+}

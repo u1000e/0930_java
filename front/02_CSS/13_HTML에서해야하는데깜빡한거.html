@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+    <style>
+      body {
+        padding-bottom: 600px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>시맨틱(Semantic)태그 == 의미가 있는 태그</h1>
+
+    <div id="wrap">
+      <div id="header">
+        <div>홈</div>
+        <div>이벤트</div>
+        <div>로그인</div>
+      </div>
+      <div id="content">
+        <div>메인</div>
+        <div>광고</div>
+      </div>
+      <div id="footer">copyright~~</div>
+    </div>
+
+    <pre>
+        사람이 놓고보면 "아 여기는 머리, 여기는 본문"~~
+        HTML만 놓고보면 전부다 똑같은 div
+        구글봇 : 흠.. div가 있고 div가 있고 div가 있고 div가있네~~~
+    </pre>
+
+    <pre>
+        div는 아무런 의미가 없어서 문제가 되므로
+        HTML5에서 "의미 있는 태그 좀 쓰자"
+
+        쓰는 이유 
+        1. 가독성 => 태그명만봐도 뭔지 알겠음
+        2. SEO(검색엔진최적화) => 구글봇이 딱 보고 아 이거 이거 하고 이해함
+        3. 웹접근성 => 스크린리더 "메뉴입니다" 하고 읽어줌
+
+        기능은 div와 완벽하게 동일함 이름만 다름
+    </pre>
+
+    <hr />
+
+    <h3>시맨틱 태그의 종류</h3>
+
+    <h4>* header : 머리. 로고 / 사이트 제목/ 상단 메뉴</h4>
+
+    <header>
+      <h3>KH아카데미~~</h3>
+      <p>국내산 웹 개발자를 양성합니다~~</p>
+    </header>
+
+    <h4>* nav : 네비게이션. 바로가기 메뉴 링크들</h4>
+
+    <nav>
+      <a href="#">브랜드</a> | <a href="#">수입블랙위크</a> |
+      <a href="#">영컨템위크</a> |
+      <a href="#">베스트</a>
+    </nav>
+
+    <h4>* main : 본문. 페이지의 핵심 콘텐츠(한 페이지에 딱 한개!)</h4>
+    <main>진짜 본문내용 페이지당 한 개!</main>
+
+    <h4>* section : 주제별로 구분되는 덩어리</h4>
+    <section>
+      <h3>고객님을 위한 추천</h3>
+      <p>유니클로~~</p>
+      <p>TNGT</p>
+    </section>
+    <section>
+      <h3>지금 핫한 신상템</h3>
+      <p>핫해요핫해~</p>
+    </section>
+
+    <h4>
+      * article : 똑 떼놓고 봐도 말이 되는 독립적인내용 => 광고, 뉴스 기사...
+    </h4>
+    <article>
+      <p>11월 FIELD NOW~</p>
+    </article>
+
+    <h4>* aside : 본문이랑 관련은 있는데 부가적인 것 => 사이드 바</h4>
+
+    <aside>
+      <h3>옵션을 선택하세요</h3>
+
+      <select name="option">
+        <option>옵션1</option>
+        <option>옵션2</option>
+      </select>
+    </aside>
+
+    <h4>
+      * footer : 하단. 저작권 / 연락처 / 회사정보 / 개인정보처리방침 / 이용약관
+    </h4>
+
+    <footer>
+      <p>KH 아카데미 ~~ | 대표 : 홍길동 | 전화번호 : 070~~</p>
+      <p>개인정보 처리방침</p>
+      <p>copyright 2026 KH머시기~~~ All rights reserved.</p>
+    </footer>
+  </body>
+</html>

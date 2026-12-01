@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Variable</title>
+    <style>
+      body {
+        padding-bottom: 600px;
+      }
+      .area {
+        width: 500px;
+        min-height: 200px;
+        border: 1px solid;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>변수에 대하여</h1>
+
+    <pre>
+        int a = 10;
+        자료형 변수명;
+        const a = 10;
+        키워드 변수명;
+
+        키워드 : const, let, var
+    </pre>
+
+    <button onclick="variable()">변수 써보자</button>
+
+    <script>
+      function variable() {
+        var userId = "user01";
+        userId = "user02";
+        userId = 123;
+        var userId = "user03";
+        console.log(userId);
+
+        // 재할당 금지
+        const userName = "홍길동";
+        // userName = "고길동";
+        //const userName = "고길동";
+        console.log(userName);
+        // 1. 실수방지 => 중간에 값을 덮어쓰는 사고를 막을 수 있음
+        // 2. 읽기쉬움 => const? 끝까지 똑같은걸 가리킨다.
+        // 3. 초기값 강제 : undefined상태를 볼일이 없음
+
+        for (let i = 0; i < 5; i++) {
+          console.log(i);
+        }
+        for (var i = 0; i < 5; i++) {
+          console.log(i);
+        }
+        console.log(i);
+        /*
+            var : 중복선언 O, 재할당 O => 안 쓴다.
+            let : 중복선언 X, 재할당 O
+            const : 중복선언 X, 재할당 X, 선언 시 초기화 필수
+
+            권장 : 무조건 const로 선언하고, 바꿔야할 때만 let
+        */
+      }
+    </script>
+
+    <hr />
+
+    <script></script>
+
+    <h3 id="bb">전역 변수</h3>
+
+    <script>
+      var str = "var 전역변수"; // window객체의 속성(Property)으로 추가
+
+      // window.onload => HTML 전부 로딩된 뒤
+      window.onload = function () {
+        var str = "var 지역변수";
+
+        console.log(str);
+        console.log(window.str);
+      };
+
+      console.log(str);
+    </script>
+
+    <hr />
+
+    <h2>자료형</h2>
+
+    <pre>
+        변수 선언할 때 자료형을 명시하지 않음
+        자료형이 없는게 아님 => 대입되는 값을 보고 알아서 정함 : 타입추론(자바 12Ver)
+
+        string   : 문자열. '', "", `` 셋 다됨
+        number   : 숫자. 정수/실수 구분 없음
+        boolean  : true / false
+        object   : 객체, 배열
+        function : 함수
+        
+        undefined : 선언만하고 값 대입하지 않은 상태
+    </pre>
+
+    <div id="area" class="area"></div>
+    <button onclick="printType()">출력하기</button>
+    <script>
+      function printType() {
+        // 상품
+        const name = `삼각김밥`;
+        const price = 1900;
+        const isSale = false;
+        const material = ["밥", "김"];
+        const maker = {
+          제조사: "KH",
+          판매사: "KH",
+        };
+        maker.제조사 = "바꿀값";
+        const fn = function () {
+          alert("삼각김밥 맛있어요~");
+        };
+        let noVal;
+        const area = document.querySelector("#area");
+
+        area.innerHTML = `${typeof name}<br>
+                          ${typeof price}<br>
+                          ${typeof isSale}<br>
+                          ${typeof material}<br>
+                          ${typeof maker}<br>
+                          ${typeof fn}<br>
+                          ${typeof noVal}`;
+      }
+    </script>
+
+    <hr />
+
+    <h3>string 메소드 + 형변환</h3>
+    <input type="text" id="p1" />
+    <button onclick="strMethod()">문자열 메소드 호출</button>
+
+    <script>
+      function strMethod() {
+        const str = "Hello World";
+        console.log(typeof document.querySelector("#p1").value);
+        console.log(`길이 : ${str.length}`);
+        // indexOf, lastIndexOf, substring 자바와 모두 동일하게 사용가능
+
+        console.log("-----------------------------------");
+        console.log(7 + 7);
+        console.log(7 + "7");
+        console.log(7 + 7 + "7");
+        // input.value는 무조건 문자열!
+        console.log(7 - "7");
+        console.log(7 * "7");
+        console.log(7 / "7");
+        console.log("하" - 7);
+
+        console.log("-----------------------------------");
+
+        const price = "1,000";
+        const addPrice = 300;
+
+        console.log(price + addPrice);
+        console.log(parseInt(price) + addPrice); // 1300
+        console.log(Number(price) + addPrice); // 1300
+
+        console.log(Number(price)); // NaN
+        console.log(parseInt(price)); // 1
+        console.log(isNaN("abc"));
+        console.log(isNaN(123));
+      }
+    </script>
+  </body>
+</html>

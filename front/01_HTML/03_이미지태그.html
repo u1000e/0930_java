@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>이미지 뿌리기</title>
+    <style>
+      body {
+        padding-bottom: 600px;
+      }
+      #connect:hover {
+        cursor: pointer;
+        transition: transform 400ms ease-in-out;
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>이미지를 띄워보자</h1>
+
+    <!--
+        <img src="이미지의 경로(필수)"
+             alt="이미지에 대한 설명" />
+
+        => 빈태그로 작성(닫는 태그 없음)
+    -->
+
+    <img
+      src="https://ssl.pstatic.net/melona/libs/1584/1584347/93a460f57f1914af8efb_20261110095436913.png"
+      alt="광화문에 성심당이 오는 페스티벌 이미지"
+    />
+
+    <img
+      src="https://ssl.pstatic.net/melona/libs/1582/1582554/c2bfb86f1b184de7a6fd_20261106005711677.png"
+      alt="AI팔레트그림"
+      id="connect"
+    />
+
+    <p>
+      * alt <br />
+      - 이미지 경로가 문제가 생겨서 못불러올때 보여주는 텍스트 <br />
+      - 스크린 리더가 이미지 대신 읽어주는 설명 <br />
+
+      - 시맨틱마크업, 웹접근성, SEO 정도..? <br /><br />
+
+      웹접근성 => 사용자의 신체, 지역, 나이, 지식 수준에 상관없이 <br />
+      최대한 많은 사람이 불편없이 웹을 이용할 수 있도록 만드는 것
+    </p>
+
+    <h4>width, height 속성</h4>
+
+    <img
+      src="https://ssl.pstatic.net/melona/libs/1556/1556186/48cfea0de7fa3b4766df_20261105025707349.jpg"
+      alt="강아지와 고양이"
+      width="100%"
+    />
+
+    <hr />
+
+    <!--
+        <audio src="오디오경로" />
+        <video src="영상경로" />
+    
+        src="파일 경로"
+        controls : 보일까말까
+        autoplay : 자동재생
+        loop : 반복
+    -->
+  </body>
+</html>
