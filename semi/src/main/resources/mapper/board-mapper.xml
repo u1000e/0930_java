@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kh.semi.board.model.dao.BoardMapper">
+
+	<insert id="save">
+		INSERT
+		  INTO
+		       SEMI_BOARD
+		       (
+		       BOARD_NO
+		     , BOARD_TITLE
+		     , BOARD_CONTENT
+		     , BOARD_WRITER
+		     , FILE_URL
+		       )
+		VALUES
+		       (
+		       SEMI_BNO.NEXTVAL
+		     , #{boardTitle}
+		     , #{boardContent}
+		     , #{boardWriter}
+		     , #{fileUrl} 
+		       )
+	</insert>
+	
+	<select id="findAll"
+	        resultType="BoardSummary">
+		SELECT
+		       BOARD_NO
+		     , BOARD_TITLE
+		     , BOARD_WRITER
+		     , CREATE_DATE
+		  FROM
+		       SEMI_BOARD
+		 WHERE
+		       STATUS = 'N'
+		 ORDER
+		    BY
+		       BOARD_NO DESC
+	    OFFSET #{offset} ROW FETCH NEXT #{size} ROWS ONLY
+	</select>
+	
+	
+	<select id="findByBoardNo"
+	        resultType="Board">
+		SELECT
+		       BOARD_NO
+		     , BOARD_TITLE
+		     , BOARD_WRITER
+		     , BOARD_CONTENT
+		     , FILE_URL
+		     , CREATE_DATE
+		     , STATUS
+		  FROM
+		       SEMI_BOARD
+		 WHERE
+		       STATUS = 'N'
+		   AND
+		       BOARD_NO = #{boardNo}
+	</select>
+	
+	<update id="updateBoard">
+		UPDATE
+		       SEMI_BOARD
+		   SET
+		       BOARD_TITLE = #{board.boardTitle}
+		     , BOARD_CONTENT = #{board.boardContent}
+		     <if test="board.fileUrl != null">
+		     , FILE_URL = #{board.fileUrl}
+		     </if>
+		 WHERE
+		       BOARD_NO = #{boardNo}
+		   AND
+		       STATUS = 'N'
+	</update>
+	
+	<update id="deleteByBoardNo">
+		UPDATE
+		       SEMI_BOARD
+		   SET
+		       STATUS = 'Y'
+		 WHERE
+			   BOARD_NO = #{boardNo}		 
+	</update>
+	
+	
+	
+	
+	
+
+
+</mapper>

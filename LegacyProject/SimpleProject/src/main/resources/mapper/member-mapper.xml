@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="memberMapper">
+
+	<select id="login"
+			resultType="com.kh.spring.member.model.dto.MemberDto">
+		SELECT
+		       MEMBER_ID
+		     , MEMBER_NAME
+		     , MEMBER_PWD
+		     , EMAIL
+		     , ENROLL_DATE
+		     , STATUS
+		  FROM
+		       TB_MEMBER
+		 WHERE
+		       MEMBER_ID = #{memberId}
+		   <!-- 
+		   AND
+		       MEMBER_PWD = #{memberPwd}
+		    -->
+		   AND
+		       STATUS = 'N'
+	</select>
+	
+	<insert id="signUp">
+		INSERT
+		  INTO
+		       TB_MEMBER
+		VALUES
+		       (
+		       #{memberId}
+		     , #{memberPwd}
+		     , #{memberName}
+		     , #{email}
+		     , SYSDATE
+		     , 'N'
+		       )
+	</insert>
+	
+	
+	
+	
+	
+	
+	
+	
+
+</mapper>

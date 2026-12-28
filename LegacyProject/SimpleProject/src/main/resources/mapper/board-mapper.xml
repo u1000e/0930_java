@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kh.spring.board.model.dao.BoardMapper">
+
+	<insert id="save">
+		INSERT
+		  INTO
+		       TB_SPRING_BOARD
+		VALUES
+		       (
+		       SEQ_BNO.NEXTVAL
+		     , #{boardTitle}
+		     , #{boardContent}
+		     , #{boardWriter}
+		     , DEFAULT
+		     , DEFAULT
+		     , #{originName}
+		     , #{changeName}
+		     , DEFAULT
+		       )
+	</insert>
+	
+	<select id="selectTotalCount" resultType="_int">
+		SELECT
+		       COUNT(*)
+		  FROM
+		       TB_SPRING_BOARD
+		 WHERE
+		       STATUS = 'N'
+	</select>
+	
+	<sql id="boardColumn">
+		SELECT
+		       BOARD_NO
+		     , BOARD_TITLE
+		     , BOARD_WRITER
+		     , COUNT
+		     , TO_CHAR(CREATE_DATE, 'YYYY-MM-DD') as createDate
+		     , CHANGE_NAME
+	</sql>
+	
+	<select id="findAll"
+			resultType="com.kh.spring.board.model.dto.BoardDto">
+		<include refid="boardColumn" />
+		  FROM
+		       TB_SPRING_BOARD
+		 WHERE
+		       STATUS = 'N'
+		 ORDER
+		    BY
+		       BOARD_NO DESC
+	</select>
+	
+	<select id="findByBoardNo"
+			resultType="com.kh.spring.board.model.dto.BoardDto">
+		<include refid="boardColumn" />
+		   , ORIGIN_NAME
+		   , BOARD_CONTENT
+		FROM
+		     TB_SPRING_BOARD
+	   WHERE
+	         STATUS = 'N'
+	     AND
+	         BOARD_NO = #{boardNo}
+	</select>
+	
+	<update id="increaseCount">
+		UPDATE
+		       TB_SPRING_BOARD
+		   SET
+		       COUNT = COUNT + 1
+		 WHERE
+		       BOARD_NO = #{boardNo}
+		   AND
+		       STATUS = 'N'
+	</update>
+	
+	
+	
+	
+	
+	
+	
+	
+
+</mapper>

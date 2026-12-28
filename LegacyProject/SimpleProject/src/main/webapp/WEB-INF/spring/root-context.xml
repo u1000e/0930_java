@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+	
+	<!-- Root Context: defines shared resources visible to all other web components -->
+	
+	<!-- Spring이 생명주기를 관리하는 객체 == Bean -->
+	<!-- 
+		root-context.xml
+		서버가 구동되면서 세팅되어야하는(Bean으로 등록) 내용들을 작성(DB접속, 트랜잭션 처리, 외부모듈 연결...)
+		서버 구동과 동시에 web.xml파일을 거쳐서 로딩되는 문서 == preloading
+	-->
+	<!-- 
+		DataSource ds = new BasicDataSource();
+		ds.setDriverClassName("oracle.jdbc.driver.OracleDriver");
+		ds.setUrl("jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1");
+		ds.setUsername("HOSPITAL");
+		ds.setPassword("123");
+	-->
+	<bean class="org.apache.commons.dbcp.BasicDataSource" id="dataSource"
+		  destroy-method="close">
+		<property name="driverClassName" value="oracle.jdbc.driver.OracleDriver" />
+		<property name="url" value="" />
+		<property name="username" value="" />
+		<property name="password" value="" />
+	</bean>
+	
+	<bean class="org.mybatis.spring.SqlSessionFactoryBean" id="sqlSessionFactory">
+		<property name="configLocation" value="classpath:config.xml" />
+		<property name="dataSource" ref="dataSource" />
+	</bean>
+	
+	<bean class="org.mybatis.spring.SqlSessionTemplate" id="sqlSession" >
+		<constructor-arg ref="sqlSessionFactory" />
+	</bean>
+	
+	
+	<bean class="org.springframework.web.multipart.commons.CommonsMultipartResolver"
+		  id="multipartResolver">
+		<property name="maxUploadSize" value="10000000" />
+		<property name="maxInMemorySize" value="10000000" />
+	</bean>
+
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+		
+</beans>
